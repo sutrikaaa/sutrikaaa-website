@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sutrikaaa Official</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * {margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif;}
+    body {background: #fdfdfd; color: #222; line-height: 1.6; overflow-x: hidden;}
+    header {position: fixed; width: 100%; top: 0; left: 0; background: rgba(255,255,255,0.9); backdrop-filter: blur(10px); display: flex; justify-content: space-between; align-items: center; padding: 15px 50px; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1);}
+    header h1 {font-family: 'Playfair Display', serif; font-size: 28px; color: #111;}
+    nav a {margin: 0 15px; text-decoration: none; color: #444; font-weight: 500; transition: color 0.3s;}
+    nav a:hover {color: #e91e63;}
+    .hero {height: 100vh; background: url('https://images.unsplash.com/photo-1521335629791-ce4aec67dd47?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: white; position: relative;}
+    .hero::after {content: ""; position: absolute; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.4);}
+    .hero h2 {position: relative; font-size: 60px; z-index: 1; animation: fadeInDown 2s;}
+    .hero p {position: relative; font-size: 20px; margin-top: 15px; z-index: 1; animation: fadeInUp 2s;}
+    .btn {display: inline-block; padding: 12px 28px; margin-top: 25px; background: #e91e63; color: white; font-weight: bold; border-radius: 30px; text-decoration: none; transition: all 0.3s; z-index: 1; position: relative;}
+    .btn:hover {background: #ad1457; transform: scale(1.05);}
+    section {padding: 100px 10%; text-align: center;}
+    .products {display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap: 30px;}
+    .product {background: #fff; border-radius: 20px; padding: 20px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); transition: transform 0.3s;}
+    .product:hover {transform: translateY(-10px);}
+    .product img {width: 100%; border-radius: 15px;}
+    .product h3 {margin: 15px 0; font-size: 22px;}
+    .product button {padding: 10px 20px; margin: 5px; border: none; border-radius: 20px; background: #111; color: white; cursor: pointer; transition: 0.3s;}
+    .product button:hover {background: #e91e63;}
+    .about {background: #f8f8f8;}
+    .about p {max-width: 700px; margin: 20px auto; font-size: 18px;}
+    form {max-width: 600px; margin: auto; display: flex; flex-direction: column;}
+    form input, form textarea {margin: 10px 0; padding: 12px; border: 1px solid #ccc; border-radius: 8px;}
+    form button {padding: 12px; border: none; background: #e91e63; color: white; border-radius: 30px; font-weight: bold; cursor: pointer; transition: 0.3s;}
+    form button:hover {background: #ad1457;}
+    footer {background: #111; color: white; padding: 40px; text-align: center;}
+    @keyframes fadeInDown {from{opacity:0; transform: translateY(-50px);} to{opacity:1; transform: translateY(0);}}
+    @keyframes fadeInUp {from{opacity:0; transform: translateY(50px);} to{opacity:1; transform: translateY(0);}}
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Sutrikaaa</h1>
+  <nav>
+    <a href="#hero">Home</a>
+    <a href="#products">Shop</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a href="#cart">Cart</a>
+  </nav>
+</header>
+
+<section class="hero" id="hero">
+  <h2>Sutrikaaa</h2>
+  <p>a little desi. a lot diva</p>
+  <a href="#products" class="btn">Shop Now</a>
+</section>
+
+<section id="products">
+  <h2>Our Collection</h2>
+  <div class="products">
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=800&q=80" alt="Dress">
+      <h3>Elegant Dress</h3>
+      <p>₹2,999</p>
+      <button onclick="addToCart('Elegant Dress',2999)">Add to Cart</button>
+      <button onclick="viewProduct('Elegant Dress')">View</button>
+    </div>
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1542060748-10c28b62716f?auto=format&fit=crop&w=800&q=80" alt="Kurta">
+      <h3>Classic Kurta</h3>
+      <p>₹1,999</p>
+      <button onclick="addToCart('Classic Kurta',1999)">Add to Cart</button>
+      <button onclick="viewProduct('Classic Kurta')">View</button>
+    </div>
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?auto=format&fit=crop&w=800&q=80" alt="Saree">
+      <h3>Designer Saree</h3>
+      <p>₹4,499</p>
+      <button onclick="addToCart('Designer Saree',4499)">Add to Cart</button>
+      <button onclick="viewProduct('Designer Saree')">View</button>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <h2>About Sutrikaaa</h2>
+  <p>Sutrikaaa is a modern clothing brand blending a little desi with a lot diva. We create stylish, premium-quality apparel designed to make you stand out and express your unique personality.</p>
+</section>
+
+<section id="contact">
+  <h2>Contact Us</h2>
+  <form id="contactForm">
+    <input type="text" name="name" placeholder="Your Name" required>
+    <input type="email" name="email" placeholder="Your Email" required>
+    <textarea name="message" placeholder="Your Message" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<section id="cart">
+  <h2>Your Cart</h2>
+  <div id="cartItems"></div>
+  <p id="cartTotal"></p>
+  <form id="checkoutForm">
+    <input type="text" name="name" placeholder="Full Name" required>
+    <input type="email" name="email" placeholder="Email" required>
+    <button type="submit">Checkout</button>
+  </form>
+</section>
+
+<footer>
+  <p>&copy; 2025 Sutrikaaa | Follow us on 
+    <a href="https://www.instagram.com/sutrikaaa_official?utm_source=qr&igsh=dzdpMTJmZTBlaWp6" target="_blank" style="color:#e91e63;">Instagram</a>
+  </p>
+  <p>Contact: Isha Gupta | 9009728275</p>
+</footer>
+
+<script>
+  let cart = [];
+
+  function addToCart(product, price) {
+    cart.push({product, price});
+    renderCart();
+  }
+
+  function renderCart() {
+    let cartItems = document.getElementById('cartItems');
+    let cartTotal = document.getElementById('cartTotal');
+    cartItems.innerHTML = '';
+    let total = 0;
+    cart.forEach((item, index) => {
+      total += item.price;
+      cartItems.innerHTML += `<p>${item.product} - ₹${item.price} <button onclick="removeFromCart(${index})">Remove</button></p>`;
+    });
+    cartTotal.innerHTML = `<strong>Total: ₹${total}</strong>`;
+  }
+
+  function removeFromCart(index) {
+    cart.splice(index, 1);
+    renderCart();
+  }
+
+  function viewProduct(name) {
+    alert("Viewing details for " + name);
+  }
+
+  // Contact Form Submission
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    let formData = {
+      type: "contact",
+      name: this.name.value,
+      email: this.email.value,
+      message: this.message.value
+    };
+    fetch("https://script.google.com/macros/s/AKfycbxahS0Em0u0AZ9GgucH3tWFG6GUkzPRrfefcRxUENCHJpz0lLKRczpHssCQSnixrQ_q/exec", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(formData)
+    }).then(res => res.text()).then(data => {
+      alert("Message Sent!");
+      this.reset();
+    }).catch(err => alert("Error: " + err));
+  });
+
+  // Checkout Form Submission
+  document.getElementById('checkoutForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    let summary = cart.map(item => item.product + " - ₹" + item.price).join(", ");
+    let total = cart.reduce((sum,item)=>sum+item.price,0);
+    let formData = {
+      type: "order",
+      name: this.name.value,
+      email: this.email.value,
+      summary: summary,
+      total: total
+    };
+    fetch("https://script.google.com/macros/s/AKfycbxahS0Em0u0AZ9GgucH3tWFG6GUkzPRrfefcRxUENCHJpz0lLKRczpHssCQSnixrQ_q/exec", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(formData)
+    }).then(res => res.text()).then(data => {
+      alert("Order Placed Successfully!");
+      cart = [];
+      renderCart();
+      this.reset();
+    }).catch(err => alert("Error: " + err));
+  });
+</script>
+
+</body>
+</html>
